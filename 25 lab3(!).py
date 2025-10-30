@@ -4,8 +4,7 @@
 # − @classmethod — вывести количество активных бронирований,
 # − @staticmethod — проверить корректность даты заезда.
 import datetime
-from curses.ascii import isdigit
-from os.path import isdevdrive
+
 
 
 class Hotel:
@@ -28,7 +27,10 @@ class Hotel:
             raise ValueError(f"Некоректное имя: {name}")
 
         Hotel.__customers.append(self._name)
-        Hotel.__bookings.append(self)
+
+        today_str = datetime.date.today().strftime("%d.%m.%Y")
+        if date!=today_str:
+            Hotel.__bookings.append(self)
 
     @classmethod
     def get_total_bookings(cls):
@@ -49,7 +51,7 @@ class Hotel:
     #Проверка комнаты чтобы это было положительным числом
     @staticmethod
     def is_valid_room(room):
-        return isdigit() in room
+        return str(room).isdigit() and int(room) > 0
 
     @staticmethod
     def is_valid_name(name):
@@ -67,22 +69,13 @@ def add_cust():
         if name.lower() in stop:
             print("Спасибо, что выбираете нас!\nПриятного дня!")
             break
-        if data == " ":
+        if data == "":
             data=datetime.date.today().strftime("%d.%m.%Y")
         try:
             booking = Hotel(name, room, data)
-            print('Броннирование успешно создано: ', booking)
+            print('Клиент добавлен: ', booking)
         except ValueError as e:
             print("Ошибка:", e)
-try:
-    b1=Hotel('Федотов Даниил', '13','12.10.2025') #Неправильная дата
-except ValueError as e:
-    print("Ошибка:", e)
-
-try:
-    b2 = Hotel('Русакович Данил', '14', '24.10.2025')
-except ValueError as e:
-    print("Ошибка:", e)
 
 add_cust()
 
